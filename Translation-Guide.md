@@ -14,6 +14,10 @@ You must have the gettext extension for PHP for the translations to work. If you
 
 ## Updating a translation
 
+The translations are now handled through transifex.com. Visit https://www.transifex.com/projects/p/php-calendar/ for more to work on translations.
+
+The following section is outdated, but if you don't want to use transifex, it's still useful.
+
 If you find an error or omission in a translation, you can fix the translation. The translation files are located at: `php-calendar/locale/{language}/LC_MESSAGES/messages.po`
 
 There is an untranslated version of that file at: `php-calendar/docs/messages.po`
@@ -26,9 +30,11 @@ Edit the messages.po file. http://www.poedit.net/ has an editor, or you can use 
 
 Re-run translate.php. For the new translations to take affect, you may need to restart your webserver. gettext caches the .mo files.
 
-Please [create a new issue](http://github.com/sproctor/php-calendar/issues/new) and attach the new translation file, or if there is an existing issue for the language add your translation to that one.
-
 ## Creating a new translation
+
+Visit https://www.transifex.com/projects/p/php-calendar/ to create a new translation.
+
+The following section is outdated. It's no longer the preferred way of translating but still useful if you don't want to use Transifex.
 
 Create the directory: `php-calendar/locale/{language}/LC_MESSAGES` where {language} is the 2-letter abbreviation for the new language.
 
@@ -37,5 +43,3 @@ Translate the untranslated messages.po file. See updating a translation for more
 Put the translated messages.po file in the directory you created.
 
 Edit php-calendar/includes/setup.php to add your language to the list of languages. There is a switch statement somewhere around line 137. Use the existing cases as a template and add a new case for your language. Keep in mind that it must be UTF-8 (or 7-bit ASCII), since that is the character set used to display PHP-Calendar.
-
-Please [create a new issue](http://github.com/sproctor/php-calendar/issues/new) and attach your translation file.

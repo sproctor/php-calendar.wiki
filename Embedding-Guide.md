@@ -1,13 +1,12 @@
-This is one of the things that I get asked about the most, so as of 2.0 Beta1, it is a fairly simple task. A few things were moved around during the beta process. As of 2.0 Beta 5, simply create a PHP script something like:
+This is one of the things that I get asked about the most, so as of 2.0 Beta1, it is a fairly simple task. 
 
-2.0 beta13 or later:
+Example page:
 
 ```php
     <?php include 'path/to/php-calendar/includes/embed_setup.php'; ?>
     <html>
       <head>
         <title>Example Embedded Page</title>
-        <?php embed_header("static"); ?>
       </head>
       <body>
         <h1>Example Page Header</h1>

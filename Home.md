@@ -1,6 +1,6 @@
 Welcome to the php-calendar wiki!
 
 Topics:
-- [Embedding Guide](Embedding-Guide)
+- [Embedding Guide](wiki/Embedding-Guide)
 - []()
 - []()

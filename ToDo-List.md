@@ -1,6 +1,4 @@
-## For 2.0
-
-  * add an updater from 1.1 (1.1 is so old at this point, I may ignore this)
+See https://github.com/sproctor/php-calendar/issues for up to date information
 
 ## For Future
 

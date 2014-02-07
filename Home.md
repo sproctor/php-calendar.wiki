@@ -5,4 +5,3 @@ Topics:
 - [FAQ](wiki/Frequently-Asked-Questions)
 - [Installation Guide](wiki/Installation-Guide)
 - [Translation Guide](wiki/Translation-Guide)
-- [TODO](wiki/ToDo-List)

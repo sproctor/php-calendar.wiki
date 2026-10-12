@@ -1,24 +1,36 @@
-This is one of the things that I get asked about the most, so as of 2.0 Beta1, it is a fairly simple task. 
+# Embedding Guide
 
-Example page:
+This guide is for PHP-Calendar 2.0.14. You can show the calendar inside one of your own PHP pages, so it
+uses your site's layout.
+
+## Example page
 
 ```php
-    <?php include 'path/to/php-calendar/includes/embed_setup.php'; ?>
-    <html>
-      <head>
-        <title>Example Embedded Page</title>
-      </head>
-      <body>
-        <h1>Example Page Header</h1>
-        <?php include 'path/to/php-calendar/includes/embed.php'; ?>
-      </body>
-    </html>
+<?php include 'path/to/php-calendar/src/embed_setup.php'; ?>
+<html>
+  <head>
+    <title>Example Embedded Page</title>
+  </head>
+  <body>
+    <h1>Example Page Header</h1>
+    <?php include 'path/to/php-calendar/src/embed.php'; ?>
+  </body>
+</html>
 ```
 
-You need to copy the "static" directory to where your script is, or modify the paths to refer to where you have the "static" directory. Before beta13, putting the static files somewhere else didn't work because some files were included from other parts of the calendar. 
-You need to include embed_setup.php *before* any of your HTML because it sets up the cookies in the header, and if you have any output before that, the cookies cannot be properly set in the header and your users may not be able to log in. 
+`path/to/php-calendar` is the calendar's folder on the server, either relative to your page or an
+absolute path. The calendar must already be installed (see the
+[Installation Guide](Installation-Guide)).
 
-Include embed.php wherever you want the calendar to appear. "path/to/php-calendar" is either a relative path from your script that is embedding the calendar, or an absolute path. 
-The path for style.css needs to be the path you would access the calendar from the web with. If your calendar directory is not accessible from the web, you need to copy style.css somewhere that is, and change the path appropriately.
+## Notes
 
-If you have an unusual setup, you can modify the variables in embed_setup.php in order to accommodate for that.
+  * Include `embed_setup.php` **before** any HTML or other output. It sets up the session and login
+    cookies, which have to be sent before the page content; otherwise people may not be able to log in.
+  * Include `embed.php` where you want the calendar to appear. It adds the calendar's stylesheet and
+    scripts there too.
+  * The calendar loads its own CSS and JavaScript from a `static` folder next to your page. Copy the
+    calendar's `static` folder there (or create a symbolic link to it).
+  * Links in the calendar point back to your page, so visitors stay on it as they move between months,
+    days and events.
+  * The embedded calendar shows calendar 1. To embed a different calendar, copy `embed_setup.php` and
+    change `$default_calendar_id` in the copy to that calendar's number, then include the copy instead.

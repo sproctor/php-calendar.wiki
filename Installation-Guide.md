@@ -1,68 +1,90 @@
-# PHP-Calendar Installation Doc
+# PHP-Calendar Installation Guide
 
-The advice in this installation guide are based on the input received from other users on different systems.  If you encounter installation issues that are not mentioned here, please notify us either by updating this page, or sending an email to the mailing list or the maintainer. If you post an error message in the comments, please put it in a verbatim code block, so the punctuation in the message is maintained. See wiki markup help for syntax.
+This guide is for PHP-Calendar 2.0.14, the current release. If you run into a problem that isn't covered
+here, please [open an issue](https://github.com/sproctor/php-calendar/issues). If you include an error
+message, put it in a code block so its punctuation is kept.
 
 ## Requirements
 
-  * PHP 8.1 or later for PHP-Calendar 2.0.14+, 8.3 for PHP-Calendar 3.0
-  * MySQL 4.1.2 or greater or MariaDB
+  * PHP 8.1 or later, with the `mysqli` extension
+  * MySQL 5.5.3 or later, or MariaDB
+  * A web server that runs PHP. On Apache, the included `.htaccess` files protect the private files; on
+    nginx, see [Securing the private files](#securing-the-private-files) below.
 
 ## Installation
 
-Instruction for people that are installing on a web host or some computer other than the one that they are working on are indicated with "remote host only"
+  1. Download `php-calendar-2.0.14.zip` or `.tar.gz` from the
+     [releases page](https://github.com/sproctor/php-calendar/releases/latest) and extract it (on Linux:
+     `tar -zxf php-calendar-2.0.14.tar.gz`).
+  2. Upload the files to your web server, in the folder you want the calendar in (for example
+     `calendar`, for `https://www.example.com/calendar/`).
+  3. Create a database and a database user for the calendar. The installer doesn't create them. With a
+     MySQL command line, for example:
 
-Make sure you have fulfilled all of the requirements listed above. Make sure PHP and MySQL server are properly installed and running on your server.
+     ```sql
+     CREATE DATABASE calendar CHARACTER SET utf8mb4;
+     CREATE USER 'calendar'@'localhost' IDENTIFIED BY 'your password';
+     GRANT ALL ON calendar.* TO 'calendar'@'localhost';
+     ```
 
-  1. extract the files from the archive (on Linux: tar -zxf php-calendar-x.y.tar.gz)
-  2. (Remote server only) Use FTP to connect the server your webpage is stored on and create a new directory where you want to store the calendar (example: 'calendar' for www.mydomain.com/calendar).  You can call it whatever you want.
-  3. Open up a browser window and navigate to the file install.php in your calendar folder of your webpage (example:
-   http://www.mydomain.com/calendar/install.php)
-  4. Follow the directions given by the installer.
+     On shared hosting, use your host's control panel (e.g. cPanel's "MySQL Databases") instead.
+  4. Open `install.php` in your browser (for example `https://www.example.com/calendar/install.php`) and
+     follow the steps: enter the database details, then create the administrator account.
+  5. Delete `install.php`.
 
-## Update
-  1. Backup your database and existing php-calendar files
-  2. Move your php-calendar directory out of the way
-  3. Upload the new version of php-calendar
-  4. Run the install script. ex. http://www.example.com/calendar/install.php
-  5. Click the upgrade button and follow the instructions
+The installer writes your settings to `config.php`. Make sure only your web server can read it.
+
+### Securing the private files
+
+Everything except `index.php` and the `static` folder is private. On Apache, the included `.htaccess`
+files block direct access to `src/` and `config.php`. On nginx, add rules like these to the server block:
+
+```nginx
+location ~ /\. { deny all; }
+location ~ ^/calendar/(src|locale|config\.php|composer\.(json|lock)|vendor)(/|$) { deny all; }
+```
+
+(Replace `/calendar` with the folder the calendar is in, or leave it out if the calendar is at the root
+of the site.)
+
+## Upgrading
+
+  1. Back up your database and your existing PHP-Calendar files.
+  2. Upload the new version over the old one, keeping your `config.php`.
+  3. Open `install.php` in your browser and choose **Upgrade** to update the database.
+  4. Delete `install.php`.
+
+To upgrade from a version older than 2.0.0, upgrade to
+[2.0.13](https://github.com/sproctor/php-calendar/releases/tag/v2.0.13) first.
+
+## Translations
+
+The release packages include compiled translations, so every language works without any setup.
+
+If you installed from a copy of the Git repository instead, compile the translations once: log in as an
+administrator, open the **Admin** page, and click **Translate** (or run
+`msgfmt -o messages.mo messages.po` in each `locale/<language>/LC_MESSAGES` folder). See the
+[Translation Guide](Translation-Guide) for working on translations.
 
 ## Errors
 
 ### Blank page
 
-Solution: If you are getting a blank page, it is because of some error in PHP. Please verify that you have the requirements fulfilled. If you don't, please let us know which requirement was causing the error, so we can test for it appropriately. Check your error logs and post the error up here, if appropriate.
+Something went wrong in PHP. Check that your server meets the requirements above, and look in your web
+server's error log for the message. Adding `define('PHPC_DEBUG', 1);` to `config.php` shows the errors on
+the page; remove it again afterwards.
 
-### Message: ERROR  db:1044: Access denied for user: 'MySQLusername@localhost'
+### Access denied for user 'username'@'localhost'
 
-Solution: Make sure you have your MySQL username and password correct in the
-config.php file.  Contact your host or administrator if you don't know what
-they should are.
+The database user name or password is wrong. Check `SQL_USER` and `SQL_PASSWD` in `config.php`, or ask
+your host or administrator for the right ones.
 
-### Message: ERROR  create db:1044: Access denied for user: 'username@localhost'
-to database 'databasename': CREATE TABLE phpc_events
+### Access denied … to database 'databasename': CREATE TABLE phpc_events
 
-Solution: You do not have the abilty to create tables. You need to grant
-permission to create tables on the user that you're using for the calendar.
+The database user isn't allowed to create tables. Grant it permission on the calendar's database (see
+step 3 of the installation).
 
-### Message: ERROR  Software error  Couldn't select database
+### Couldn't select database
 
-Solution: Make sure the name of you MySQL database is correct in the config.php
-file.  Contact your host or administrator if you don't know what the database
-name is. Make sure the SQL_PREFIX is set to 'phpc_', or whatever the prefix of
-your tables is, in the config.php file
-
-## Translation
-
-No setup is required with 3.0. For 2.0, follow the instructions below.
-
-### Requirements
-
-You will need to have the locales for the desired languages installed. This is very much system dependent. On Debian run 'dpkg-reconfigure locales' as root and select the desired locales.
-
-### Automatic Translation
-
-Log in as an admin, go to the Admin page, translation tab, and click generate translations.
-
-### Manual Translation
-
-You will need to generate the messages.mo files for each language. In the LC_MESSAGES directory for each language you will need to run the command 'msgfmt -o messages.mo messages.po'
+The database name is wrong. Check `SQL_DATABASE` in `config.php`, and that `SQL_PREFIX` matches the
+prefix of your tables (`phpc_` by default).

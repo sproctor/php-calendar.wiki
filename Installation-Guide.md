@@ -4,15 +4,8 @@ The advice in this installation guide are based on the input received from other
 
 ## Requirements
 
-  * PHP 5.3 (5.2 may work but is not supported) or later for recent PHP-Calendar 2.0 Betas, or PHP 4.0 or greater for PHP-Calendar 1.1
-  * MySQL 4.1.2 or greater (earlier version may work, but are not supported)
-  * PHP-Calendar 1.1 requires ADOdb to be installed. If it's not pre-installed on you server, you can extract it to your PHP-Calendar directory. http://adodb.sourceforge.net/
-  * SSH or an FTP program which can utilize the CHMOD command
-     For SSH:
-      I recommend PuTTY on Windows - http://www.chiark.greenend.org.uk/~sgtatham/putty/
-      and OpenSSH on Linux (or UNIX) - http://www.openssh.com/
-     For FTP:
-      I recommend Filezilla for a GUI FTP client - http://filezilla-project.org/
+  * PHP 8.1 or later for PHP-Calendar 2.0.14+, 8.3 for PHP-Calendar 3.0
+  * MySQL 4.1.2 or greater or MariaDB
 
 ## Installation
 
@@ -39,10 +32,6 @@ Make sure you have fulfilled all of the requirements listed above. Make sure PHP
 
 Solution: If you are getting a blank page, it is because of some error in PHP. Please verify that you have the requirements fulfilled. If you don't, please let us know which requirement was causing the error, so we can test for it appropriately. Check your error logs and post the error up here, if appropriate.
 
-### Message: Warning: require_once(adodb/adodb.inc.php)
-
-Solution: You need to install ADOdb. Download it from http://adodb.sourceforge.net/ and extract it into you PHP-Calendar directory. You should have something like: php-calendar/adodb/adodb.inc.php along with the rest of the ADOdb files in that directory.
-
 ### Message: ERROR  db:1044: Access denied for user: 'MySQLusername@localhost'
 
 Solution: Make sure you have your MySQL username and password correct in the
@@ -64,13 +53,15 @@ your tables is, in the config.php file
 
 ## Translation
 
+No setup is required with 3.0. For 2.0, follow the instructions below.
+
 ### Requirements
 
 You will need to have the locales for the desired languages installed. This is very much system dependent. On Debian run 'dpkg-reconfigure locales' as root and select the desired locales.
 
 ### Automatic Translation
 
-Run the translate.php script.
+Log in as an admin, go to the Admin page, translation tab, and click generate translations.
 
 ### Manual Translation
 
